@@ -26,7 +26,7 @@ Sometimes you don't actually want all of the available flags to be used in game.
 ```
 
 ## Default Flags
-In order to provide a small amount of structure, Here's a [sample resource package](https://github.com/TexTrueStudio/PrideLib-Forge/releases/tag/example-pack).
+In order to provide a small amount of structure, Here's a [sample resource pack](https://github.com/TexTrueStudio/PrideLib-Forge/releases/tag/example-pack).
 
 | ID | Description |
 | --- | --- |
