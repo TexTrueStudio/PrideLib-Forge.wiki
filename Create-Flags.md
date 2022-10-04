@@ -16,7 +16,7 @@ Flags are json files located at `assets/[namespace]/flags/[name].json`. The name
 ```
 
 ### Configuring Flags
-Sometimes you don't actually want all of the available flags to be used in game. In this scenario, you'd use a flag configuration file. These are located in 2 different places, either `assets/pride/flags.json` for resource packs, or `config/pride.json` for a config file. Config files have a higher priority than resource pack ones. They use the same format, but the scenario where you might use one over the other may vary. Here is an example limiting available flags to only the trans flag, even if other flags are registered.
+Sometimes you don't actually want all of the available flags to be used in game. In this scenario, you'd use a flag configuration file. These are located in 2 different places, either `assets/flagslib/flags.json` for resource packs, or `config/flagslib.json` for a config file. Config files have a higher priority than resource pack ones. They use the same format, but the scenario where you might use one over the other may vary. Here is an example limiting available flags to only the trans flag, even if other flags are registered.
 ```json
 {
 	"flags": [
@@ -26,7 +26,7 @@ Sometimes you don't actually want all of the available flags to be used in game.
 ```
 
 ## Default Flags
-In order to provide a small amount of structure, PrideLib comes bundled with a small handful of common flags.
+In order to provide a small amount of structure, Here's a [sample resource package](https://github.com/TexTrueStudio/PrideLib-Forge/releases/tag/example-pack).
 
 | ID | Description |
 | --- | --- |
@@ -40,12 +40,12 @@ In order to provide a small amount of structure, PrideLib comes bundled with a s
 | `transgender` | Transgender pride |
 
 ## Using in Code
-Flags can be obtained from the class `PrideFlags`, it also provides helper methods for selecting a random flag. The returned `PrideFlag` type also offers a `render` method for quick 2D rendering in a GUI or similar. For more complex usage, you can retrieve the raw data. **Note that if no flags are available for whatever reason, getRandomFlag will return `null`**.
+Flags can be obtained from the class `FlagsLibFlags`, it also provides helper methods for selecting a random flag. The returned `FlagsLibFlag` type also offers a `render` method for quick 2D rendering in a GUI or similar. For more complex usage, you can retrieve the raw data. **Note that if no flags are available for whatever reason, getRandomFlag will return `null`**.
 
-Since you may particularly want to make use of this library during Pride Month (i.e. June), there is also a utility method offered in `PrideFlags`: `isPrideMonth`. This also checks for a system property, `everyMonthIsPrideMonth`, which if it is set to `true` the method will always return `true`. You can do this by adding this to your JVM arguments: `-DeveryMonthIsPrideMonth=true`
+Since you may particularly want to make use of this library during Pride Month (i.e. June), there is also a utility method offered in `FlagsLibFlags`: `isPrideMonth`. This also checks for a system property, `everyMonthIsPrideMonth`, which if it is set to `true` the method will always return `true`. You can do this by adding this to your JVM arguments: `-DeveryMonthIsPrideMonth=true`
 
 ## Built-in Flag Shapes
-The following flag shapes are built-in to PrideLib. Any mod can contribute additional shapes by registering them with `PrideFlagShapes`.
+The following flag shapes are built-in to FlagsLib. Any mod can contribute additional shapes by registering them with `FlagsLibFlagShapes`.
 
 ## horizontal_stripes
 A basic flag consisting of an arbitrary number of equally-sized colored stripes. Each color is a stripe. The first color is the top stripe, the last is the bottom stripe.
@@ -86,7 +86,7 @@ Examples: intersex flag
 ```
 
 ### 配置旗帜
-有时你实际上并不希望在游戏中使用所有可用的旗帜。在这种情况下，你会使用一个旗帜配置文件。这些文件位于两个不同的地方，要么是`assets/pride/flags.json`用于资源包，要么是`config/pride.json`用于配置文件。配置文件比资源包文件有更高的优先权。它们使用相同的格式，但你可能使用一个而不是另一个的情况可能有所不同。下面是一个限制可用旗帜的例子，只有trans旗帜，即使其他旗帜已经注册。
+有时你实际上并不希望在游戏中使用所有可用的旗帜。在这种情况下，你会使用一个旗帜配置文件。这些文件位于两个不同的地方，要么是`assets/flagslib/flags.json`用于资源包，要么是`config/flagslib.json`用于配置文件。配置文件比资源包文件有更高的优先权。它们使用相同的格式，但你可能使用一个而不是另一个的情况可能有所不同。下面是一个限制可用旗帜的例子，只有trans旗帜，即使其他旗帜已经注册。
 ```json
 {
 	"flags": [
@@ -96,7 +96,7 @@ Examples: intersex flag
 ```
 
 ## 默认旗帜
-为了提供少量的结构，PrideLib捆绑了一小部分常用旗帜。
+为了提供少量的结构，这有一个[示例资源包](https://github.com/TexTrueStudio/PrideLib-Forge/releases/tag/example-pack)。
 
 | ID | 描述 |
 | --- | --- |
@@ -110,12 +110,12 @@ Examples: intersex flag
 | `transgender` | 变性人的骄傲 |
 
 ## 在代码中使用
-旗帜可以从`PrideFlags`类中获得，它还提供了选择随机旗帜的辅助方法。返回的`PrideFlag'类型还提供了一个`render'方法，用于在GUI或类似的地方快速进行2D渲染。对于更复杂的用法，你可以检索原始数据。**注意，如果由于某种原因没有可用的旗帜，getRandomFlag将返回`null`**。
+旗帜可以从`FlagsLibFlags`类中获得，它还提供了选择随机旗帜的辅助方法。返回的`FlagsLibFlag'类型还提供了一个`render'方法，用于在GUI或类似的地方快速进行2D渲染。对于更复杂的用法，你可以检索原始数据。**注意，如果由于某种原因没有可用的旗帜，getRandomFlag将返回`null`**。
 
 由于你可能特别想在骄傲月（即6月）期间使用这个库，在`PrideFlags`中还提供了一个实用方法：`isPrideMonth`。这个方法也会检查系统属性`everyMonthIsPrideMonth`，如果它被设置为`true`，该方法将总是返回`true`。你可以通过在JVM参数中添加这个来实现。`-DeveryMonthIsPrideMonth=true`。
 
 ## 内置的旗帜形状
-以下是PrideLib内置的旗帜形状。任何mod都可以通过注册`PrideFlagShapes`来贡献额外的形状。
+以下是FlagsLib内置的旗帜形状。任何mod都可以通过注册`FlagsLibFlagShapes`来贡献额外的形状。
 
 ## horizontal_stripes
 一个由任意数量的同等大小的彩色条纹组成的基本旗帜。每种颜色都是一个条纹。第一种颜色是顶部的条纹，最后一种是底部的条纹。
